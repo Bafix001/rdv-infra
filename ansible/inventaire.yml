@@ -1,0 +1,11 @@
+# Inventaire Ansible : les serveurs gérés et comment s'y connecter.
+all:
+  children:
+    # Groupe des serveurs de production.
+    prod:
+      hosts:
+        prod-vps-01:
+          ansible_host: 167.233.196.167
+          ansible_user: deploy
+          # Clé PRIVÉE sur le poste qui lance Ansible. Elle ne doit jamais être commitée.
+          ansible_ssh_private_key_file: ~/.ssh/id_ed25519_vps
